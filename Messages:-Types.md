@@ -192,7 +192,7 @@ The client will use this message to set the name, description, attack, defense, 
 | Bit     |        0       |         1        |          2         |            3            |          4          |      5     |      6     |      7    |
 |---------|:--------------:|:----------------:|:------------------:|:-----------------------:|:-------------------:|:----------:|:----------:|:----------:|
 | Name    |      Alive     |    Join Battle   |       Monster      |         Started         |        Ready        | <Reserved> | <Reserved> | <Reserved> |
-| Meaning | 1-Alive 0-Dead | 1-Join 0-No Join | 1-Monster 0-Player | 1-Started 0-Not Started | 1-Ready 0-Not Ready |            |            |            |
+| Meaning | 1-Alive<br/>0-Dead | 1-Join<br/>0-No Join | 1-Monster<br/>0-Player | 1-Started<br/>0-Not Started | 1-Ready<br/>0-Not Ready |            |            |            |
 
 > Starting from the highest bit, Alive, Join Battle, Monster, Started, Ready. The lowest three are reserved for future use.
 
