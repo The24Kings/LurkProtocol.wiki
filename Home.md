@@ -5,7 +5,7 @@ Behavior and game rules are primarily defined by the server, and clients should 
 
 > The lurk protocol does not specifically contain support for increasing the experience of players. However, the server can allow players to increase their stats. For example, a server could allow an initial stat total of 150, but then for each 1,000 gold collected, increase the player's stats. This behavior is not required, but would allow gold to take on a role more like XP.
 
-## Example of `GAME` Message
+## Example of [GAME](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#game) Message
 ```
 Version 2.3 with 0 bytes of extensions
 Game has 40 initial points, 500 stat limit, description:
