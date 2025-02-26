@@ -117,7 +117,7 @@ This is used to indicate stat violations, inappropriate room connections, attemp
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
 | Type                                 | 0     | 7                            |
-| [Error Code](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#error-codes)                           | 1     |                              |
+| [Error Code](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#error-codes)                           | 1     |                              |
 | Message Len                          | 2-3   |                              |
 | Message                              | 4+    |                              |
 
@@ -194,3 +194,76 @@ The client will use this message to set the name, description, attack, defense, 
 | Name | Alive | Join Battle | Monster | Started | Ready | <Reserved> | <Reserved> | <Reserved> |
 
 > Starting from the highest bit, Alive, Join Battle, Monster, Started, Ready. The lowest three are reserved for future use.
+
+---
+
+### GAME
+Used by the server to describe the game. 
+
+The initial points is a combination of health, defense, and regen, and cannot be exceeded by the client when defining a new character. The stat limit is a hard limit for the combination for any player on the server regardless of experience. If unused, it should be set to 65535, the limit of the unsigned 16-bit integer. This message will be sent upon connecting to the server, and not re-sent.
+
+| Meaning         | Byte | Description |
+|-----------------|------|-------------|
+| Type            | 0    | 11          |
+| Initial Points  | 1-2  |             |
+| Stat Limit      | 3-4  |             |
+| Description Len | 5-6  |             |
+| Description     | 7+   |             |
+
+---
+
+### LEAVE
+Used by the client to leave the game. 
+
+This is a graceful way to disconnect. The server never terminates, so it doesn't send LEAVE.
+
+| Meaning | Byte | Description |
+|---------|------|-------------|
+| Type    | 0    | 12          |
+
+---
+
+### CONNECTION
+Used by the server to describe rooms connected to the room the player is in. 
+
+The client should expect a series of these when changing rooms, but they may be sent at any time. 
+
+For example, after a fight, a secret staircase may extend out of the ceiling enabling another connection. Note that the room description may be an abbreviated version of the description sent when a room is actually entered. The server may also provide a different room description depending on which room the player is in. So a description on the connection could read "A strange whirr is heard through the solid oak door", and the description attached to the message once the player has entered could read "Servers line the walls, softly lighting the room in a cacophony of red, green, blue, and yellow flashes".
+
+| Meaning         | Byte  | Description                                      |
+|-----------------|-------|--------------------------------------------------|
+| Type            | 0     | 13                                               |
+| Room Number     | 1-2   | This is the same room number used for CHANGEROOM |
+| Room Name       | 3-34  |                                                  |
+| Description Len | 35-36 |                                                  |
+| Description     | 37+   |                                                  |
+
+---
+
+### VERSION
+Sent by the server upon initial connection along with GAME. 
+
+If no VERSION is received, the server can be assumed to support only LURK [2.0](https://isoptera.lcsc.edu/~seth/cs435/lurk_2.0.html) or [2.1](https://isoptera.lcsc.edu/~seth/cs435/lurk_2.1.html).
+
+| Meaning            | Byte | Description |
+|--------------------|------|-------------|
+| Type               | 0    | 14          |
+| Major Version      | 1    |             |
+| Minor Version      | 2    |             |
+| Size of Extensions | 3-4  |             |
+| List of Extensions | 5+   |             |
+
+> Servers and clients are not required to support any extensions at all, and in this case are free to ignore the list.
+
+#### Extensions
+
+| Meaning   | Byte | Description      |
+|-----------|------|------------------|
+| Length    | 0-1  | 16 bits unsigned |
+| Extension | 2+   |                  |
+
+At the end of the first extension, if there are more extensions, the length of the second extension will be found, then the second extension, and so on. The length of the list of extensions must be the same as stated in the "size of the list of extensions" above.
+
+Clients are not required to send this message to the server unless they wish to notify the server that they support extensions. If no extensions are supported, clients can ignore the list of extensions by ignoring the number of bytes specified in the size of the list of extensions. 
+
+In order to use an extension, the client must send the server a VERSION message indicating the version and list of extensions the client intends to use, which must be selected from the extensions the server offered when the initial connection was made.
