@@ -15,7 +15,7 @@ All protocol message begin with an 8-bit type, followed by 0 or more bytes of fu
 ---
 
 ### MESSAGE
-Sent by the client to message other players. 
+> Sent by the client to message other players. 
 
 Can also be used by the server to send "presentable" information to the client (information that can be displayed to the user with no further processing). Clients should expect to receive this type of message at any time, and servers should expect to relay messages for clients at any time.
  
@@ -36,7 +36,7 @@ For messages which are related to game narration, as opposed to from one player 
 ---
 
 ### CHANGEROOM
-Sent by the client only, to change rooms. 
+> Sent by the client only, to change rooms. 
 
 If the server changes the room a client is in, it should send an updated room, character, and connection message(s) to explain the new location. If not, for example because the client is not ready to start or specified an inappropriate choice, and error should be sent.
 
@@ -57,7 +57,7 @@ The server must accomplish a number of tasks when a player enters a room.
 ---
 
 ### FIGHT
-Initiate a fight against monsters. 
+> Initiate a fight against monsters. 
 
 This will start a fight in the current room against the monsters which are presently in the room. Players with the join battle flag set, who are in the same room, will automatically join in the fight. The server will allocate damage and rewards after the battle, and inform clients appropriately. Clients should expect a slew of messages after starting a fight, especially in a crowded room. This message is sent by the client. If a fight should ensue in the room the player is in, the server should notify the client, but not by use of this message. Instead, the players not initiating the fight should receive an updated CHARACTER message for each entity in the room. If the server wishes to send additional narrative text, this can be sent as a MESSAGE. 
 
@@ -70,7 +70,7 @@ This will start a fight in the current room against the monsters which are prese
 ---
 
 ### PVPFIGHT
-Initiate a fight against another player. 
+> Initiate a fight against another player. 
 
 The server will determine the results of the fight, and allocate damage and rewards appropriately. The server may include players with join battle in the fight, on either side. Monsters may or may not be involved in the fight as well. This message is sent by the client. If the server does not support PVP, it should send error 8 to the client.
 
@@ -82,8 +82,7 @@ The server will determine the results of the fight, and allocate damage and rewa
 ---
 
 ### LOOT
-
-Loot gold from a dead player or monster. 
+> Loot gold from a dead player or monster. 
 
 The server may automatically gift gold from dead monsters to the players who have killed them, or wait for a LOOT message. The server is responsible for communicating the results of the LOOT to the player, by sending an updated CHARACTER message. This message is sent by the client.
 
@@ -95,7 +94,7 @@ The server may automatically gift gold from dead monsters to the players who hav
 ---
 
 ### START
-Start playing the game.
+> Start playing the game.
 
 A client will send a CHARACTER message to the server to explain character stats, which the server may either accept or deny (by use of an ERROR message). 
 
@@ -110,7 +109,7 @@ Generally, the server will reply with a ROOM, a CHARACTER message showing the up
 ---
 
 ### ERROR
-Notify the client of an error. 
+> Notify the client of an error. 
 
 This is used to indicate stat violations, inappropriate room connections, attempts to loot nonexistent or living players, attempts to attack players or monsters in different rooms, etc.
 
@@ -138,7 +137,7 @@ This is used to indicate stat violations, inappropriate room connections, attemp
 ---
 
 ### ACCEPT
-Sent by the server to acknowledge a non-error-causing action which has no other direct result. 
+> Sent by the server to acknowledge a non-error-causing action which has no other direct result. 
 
 This is not needed for actions which cause other results, such as changing rooms or beginning a fight. It should be sent in response to clients sending messages, setting character stats, etc.
 
@@ -150,7 +149,7 @@ This is not needed for actions which cause other results, such as changing rooms
 ---
 
 ### ROOM
-Sent by the server to describe the room that the player is in. 
+> Sent by the server to describe the room that the player is in. 
 
 This should be an expected response to CHANGEROOM or START. Can be re-sent at any time, for example if the player is teleported or falls through a floor. Outgoing connections will be specified with a series of CONNECTION messages. Monsters and players in the room should be listed using a series of CHARACTER messages.
 
@@ -165,7 +164,7 @@ This should be an expected response to CHANGEROOM or START. Can be re-sent at an
 ---
 
 ### CHARACTER
-Sent by both the client and the server. 
+> Sent by both the client and the server. 
 
 The server will send this message to show the client changes to their player's status, such as in health or gold. The server will also use this message to show other players or monsters in the room the player is in or elsewhere. The client should expect to receive character messages at any time, which may be updates to the player or others. 
 
@@ -199,7 +198,7 @@ When a client uses CHARACTER to describe a new player, the server may (should) i
 ---
 
 ### GAME
-Used by the server to describe the game. 
+> Used by the server to describe the game. 
 
 The initial points is a combination of health, defense, and regen, and cannot be exceeded by the client when defining a new character. The stat limit is a hard limit for the combination for any player on the server regardless of experience. If unused, it should be set to 65535, the limit of the unsigned 16-bit integer. This message will be sent upon connecting to the server, and not re-sent.
 
@@ -214,7 +213,7 @@ The initial points is a combination of health, defense, and regen, and cannot be
 ---
 
 ### LEAVE
-Used by the client to leave the game. 
+> Used by the client to leave the game. 
 
 This is a graceful way to disconnect. The server never terminates, so it doesn't send LEAVE.
 
@@ -225,7 +224,7 @@ This is a graceful way to disconnect. The server never terminates, so it doesn't
 ---
 
 ### CONNECTION
-Used by the server to describe rooms connected to the room the player is in. 
+> Used by the server to describe rooms connected to the room the player is in. 
 
 The client should expect a series of these when changing rooms, but they may be sent at any time. 
 
@@ -242,7 +241,7 @@ For example, after a fight, a secret staircase may extend out of the ceiling ena
 ---
 
 ### VERSION
-Sent by the server upon initial connection along with GAME. 
+> Sent by the server upon initial connection along with GAME. 
 
 If no VERSION is received, the server can be assumed to support only LURK [2.0](https://isoptera.lcsc.edu/~seth/cs435/lurk_2.0.html) or [2.1](https://isoptera.lcsc.edu/~seth/cs435/lurk_2.1.html).
 
