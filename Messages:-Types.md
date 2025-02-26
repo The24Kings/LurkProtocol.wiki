@@ -178,7 +178,7 @@ The client will use this message to set the name, description, attack, defense, 
 |---------------------|-------|----------------------------------|
 | Type                | 0     | 10                               |
 | Player Name         | 1-32  |                                  |
-| [Flags](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#flags)               | 33    | 32 bytes in length               |
+| [Flags](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#flags)               | 33    | 32 bytes in length               |
 | Attack              | 34-35 |                                  |
 | Defense             | 36-37 | This can be shown to the player. |
 | Regen               | 38-39 |                                  |
