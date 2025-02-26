@@ -1,5 +1,5 @@
 ## What is the Lurk Protocol?
-The Lurk protocol is intended to support text-based MMORPG-style games, also known as [MUDs](https://en.wikipedia.org/wiki/Multi-user_dungeon) (Multi-User Dimension). It consists of 14 types of message, some of which are primarily sent by servers and some by clients. 
+The Lurk protocol is intended to support text-based [MMORPG](https://en.wikipedia.org/wiki/Massively_multiplayer_online_role-playing_game)-style games, also known as [MUDs](https://en.wikipedia.org/wiki/Multi-user_dungeon) (Multi-User Dimension). It consists of 14 types of message, some of which are primarily sent by servers and some by clients. 
 
 Behavior and game rules are primarily defined by the server, and clients should expect that their character may be updated with different health, location, and wealth at any time. The server is responsible for all computation related to game rules, results of battles, or collecting gold. The client is responsible for communicating with the server and interacting with the player.
 
