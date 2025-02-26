@@ -6,7 +6,7 @@ All protocol message begin with an 8-bit type, followed by 0 or more bytes of fu
 |:----------------------|:---------:|:------------:|:-------:|:----------:|:------:|:-------:|:-------:|
 | Total Length (Bytes)  |    68+    |       3      |    1    |     33     |   33   |    1    |    5+   |
 
-| Type                  |  ACCEPT  |  ROOM  |  CHARACTER  |  GAME  |  LEAVE  |  CONNECTION  |  VERSION  |
+| Type                  |  [ACCEPT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#accept)  |  [ROOM](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#room)  |  [CHARACTER](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#character)  |  [GAME](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#game)  |  [LEAVE](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#leave)  |  [CONNECTION](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#connection)  |  [VERSION](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#version)  |
 |:----------------------|:--------:|:------:|:-----------:|:------:|:-------:|:------------:|:---------:|
 | Total Length (Bytes)  |     2    |   38+  |     49+     |   8+   |    1    |      38+     |     6+    |
 
@@ -116,7 +116,7 @@ This is used to indicate stat violations, inappropriate room connections, attemp
 
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
-| Type                                 | 0     | 5                            |
+| Type                                 | 0     | 7                            |
 | [Error Code](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#error-codes)                           | 1     |                              |
 | Message Len                          | 2-3   |                              |
 | Message                              | 4+    |                              |
@@ -134,3 +134,63 @@ This is used to indicate stat violations, inappropriate room connections, attemp
 | 6    | No target. Sent in response to attempts to loot nonexistent players, fight players in different rooms, etc.        |
 | 7    | No fight. Sent if the requested fight cannot happen for other reasons (i.e. no live monsters in room)              |
 | 8    | No player vs. player combat on the server. Servers do not have to support player-vs-player combat.                 |
+
+---
+
+### ACCEPT
+Sent by the server to acknowledge a non-error-causing action which has no other direct result. 
+
+This is not needed for actions which cause other results, such as changing rooms or beginning a fight. It should be sent in response to clients sending messages, setting character stats, etc.
+
+| Meaning         | Byte  | Description                  |
+|-----------------|-------|------------------------------|
+| Type            | 0     | 8                            |
+| Accepted Action | 1     | Type of the accepted Action  |
+
+---
+
+### ROOM
+Sent by the server to describe the room that the player is in. 
+
+This should be an expected response to CHANGEROOM or START. Can be re-sent at any time, for example if the player is teleported or falls through a floor. Outgoing connections will be specified with a series of CONNECTION messages. Monsters and players in the room should be listed using a series of CHARACTER messages.
+
+| Meaning         | Byte  | Description                                      |
+|-----------------|-------|--------------------------------------------------|
+| Type            | 0     | 9                                                |
+| Room Number     | 1-2   | This is the same room number used for CHANGEROOM |
+| Room Name       | 3-34  | 32 bytes in length                               |
+| Description Len | 35-36 |                                                  |
+| Description     | 37+   | This can be shown to the player.                 |
+
+---
+
+### CHARACTER
+Sent by both the client and the server. 
+
+The server will send this message to show the client changes to their player's status, such as in health or gold. The server will also use this message to show other players or monsters in the room the player is in or elsewhere. The client should expect to receive character messages at any time, which may be updates to the player or others. 
+
+If the player is in a room with another player, and the other player leaves, a CHARACTER message should be sent to indicate this. In many cases, the appropriate room for the outgoing player is the room they have gone to. If the player goes to an unknown room, the room number may be set to a room that the player will not encounter (does not have to be part of the map). 
+> This could be accompanied by a narrative message (for example, "Glorfindel vanishes into a puff of smoke"), but this is not required.
+
+The client will use this message to set the name, description, attack, defense, regen, and flags when the character is created. It can also be used to reprise an abandoned or deceased character.
+
+| Meaning             | Byte  | Description                      |
+|---------------------|-------|----------------------------------|
+| Type                | 0     | 10                               |
+| Player Name         | 1-32  |                                  |
+| [Flags](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#flags)               | 33    | 32 bytes in length               |
+| Attack              | 34-35 |                                  |
+| Defense             | 36-37 | This can be shown to the player. |
+| Regen               | 38-39 |                                  |
+| Health              | 40-41 | Signed bits                      |
+| Gold                | 42-43 |                                  |
+| Current Room Number | 44-45 | May be unknown to the player     |
+| Description Len     | 46-47 |                                  |
+| Description         | 48+   |                                  |
+
+#### Flags
+| Bit  |   0   |      1      |    2    |    3    |   4   |      5     |      6     |      7     |
+|------|:-----:|:-----------:|:-------:|:-------:|:-----:|:----------:|:----------:|:----------:|
+| Name | Alive | Join Battle | Monster | Started | Ready | <Reserved> | <Reserved> | <Reserved> |
+
+> Starting from the highest bit, Alive, Join Battle, Monster, Started, Ready. The lowest three are reserved for future use.
