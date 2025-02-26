@@ -2,7 +2,7 @@ All protocol message begin with an 8-bit type, followed by 0 or more bytes of fu
 
 ## Types
 
-| Type                  |  [MESSAGE](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#message)  |  CHANGEROOM  |  FIGHT  |  PVPFIGHT  |  LOOT  |  START  |  ERROR  |
+| Type                  |  [MESSAGE](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#message)  |  [CHANGEROOM](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#changeroom)  |  FIGHT  |  PVPFIGHT  |  LOOT  |  START  |  ERROR  |
 |:----------------------|:---------:|:------------:|:-------:|:----------:|:------:|:-------:|:-------:|
 | Total Length (Bytes)  |    68+    |       3      |    1    |     33     |   33   |    1    |    5+   |
 
