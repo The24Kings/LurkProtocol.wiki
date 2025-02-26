@@ -1,1 +1,1 @@
-## [Lurk Server Protocol](https://isoptera.lcsc.edu/~seth/cs435/lurk_2.3.html) create by S. Seth Long, Ph.D
+## [Lurk Server Protocol](https://isoptera.lcsc.edu/~seth/cs435/lurk_2.3.html) created by S. Seth Long, Ph.D
