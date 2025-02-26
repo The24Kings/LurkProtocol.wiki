@@ -24,7 +24,7 @@ Can also be used by the server to send "presentable" information to the client (
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
 | Type                                 | 0     | 1                            |
-| Message Len                          |  1-2  | 16 bits unsigned             |
+| Message Len                          | 1-2   | 16 bits unsigned             |
 | Recipient Name                       | 3-34  | 32 bytes total               |
 | Sender Name                          | 35-64 | 30 bytes total               |
 | End of sender name/ Narration marker | 65-66 |                              |
@@ -43,7 +43,7 @@ If the server changes the room a client is in, it should send an updated room, c
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
 | Type                                 | 0     | 2                            |
-| Room Number                          |  1-2  |                              |
+| Room Number                          | 1-2   |                              |
 
 > The server will send an error if an inappropriate choice is made.
 
@@ -77,7 +77,7 @@ The server will determine the results of the fight, and allocate damage and rewa
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
 | Type                                 | 0     | 4                            |
-| Player Name                          |  1-32 | 32 bytes total               |
+| Player Name                          | 1-32  | 32 bytes total               |
 
 ---
 
@@ -90,7 +90,7 @@ The server may automatically gift gold from dead monsters to the players who hav
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
 | Type                                 | 0     | 5                            |
-| Player Name                          |  1-32 | 32 bytes total               |
+| Player Name                          | 1-32  | 32 bytes total               |
 
 ---
 
@@ -110,4 +110,27 @@ Generally, the server will reply with a ROOM, a CHARACTER message showing the up
 ---
 
 ### ERROR
+Notify the client of an error. 
 
+This is used to indicate stat violations, inappropriate room connections, attempts to loot nonexistent or living players, attempts to attack players or monsters in different rooms, etc.
+
+| Meaning                              | Byte  | Description                  |
+|--------------------------------------|-------|------------------------------|
+| Type                                 | 0     | 5                            |
+| [Error Code](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#error-codes)                           | 1     |                              |
+| Message Len                          | 2-3   |                              |
+| Message                              | 4+    |                              |
+
+#### ERROR Codes
+
+| Code | Description                                                                                                        |
+|------|--------------------------------------------------------------------------------------------------------------------|
+| 0    | Other (not covered by any below error code)                                                                        |
+| 1    | Bad room. Attempt to change to an inappropriate room                                                               |
+| 2    | Player Exists. Attempt to create a player that already exists.                                                     |
+| 3    | Bad Monster. Attempt to loot a nonexistent or not present monster.                                                 |
+| 4    | Stat error. Caused by setting inappropriate player stats.                                                          |
+| 5    | Not Ready. Caused by attempting an action too early, for example changing rooms before sending START or CHARACTER. |
+| 6    | No target. Sent in response to attempts to loot nonexistent players, fight players in different rooms, etc.        |
+| 7    | No fight. Sent if the requested fight cannot happen for other reasons (i.e. no live monsters in room)              |
+| 8    | No player vs. player combat on the server. Servers do not have to support player-vs-player combat.                 |
