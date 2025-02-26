@@ -2,7 +2,7 @@ All protocol message begin with an 8-bit type, followed by 0 or more bytes of fu
 
 ## Types
 
-| Type                  |  [MESSAGE](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#message)  |  [CHANGEROOM](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#changeroom)  |  FIGHT  |  PVPFIGHT  |  LOOT  |  START  |  ERROR  |
+| Type                  |  [MESSAGE](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#message)  |  [CHANGEROOM](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#changeroom)  |  [FIGHT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#fight)  |  [PVPFIGHT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#pvpfight)  |  [LOOT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#loot)  |  [START](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#start)  |  [ERROR](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#error)  |
 |:----------------------|:---------:|:------------:|:-------:|:----------:|:------:|:-------:|:-------:|
 | Total Length (Bytes)  |    68+    |       3      |    1    |     33     |   33   |    1    |    5+   |
 
@@ -15,6 +15,12 @@ All protocol message begin with an 8-bit type, followed by 0 or more bytes of fu
 ---
 
 ### MESSAGE
+Sent by the client to message other players. 
+
+Can also be used by the server to send "presentable" information to the client (information that can be displayed to the user with no further processing). Clients should expect to receive this type of message at any time, and servers should expect to relay messages for clients at any time.
+ 
+> If using this to send game information, the server should mark the message as narration.
+
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
 | Type                                 | 0     | 1                            |
@@ -27,10 +33,81 @@ All protocol message begin with an 8-bit type, followed by 0 or more bytes of fu
 #### Narration marking
 For messages which are related to game narration, as opposed to from one player to another, the last two bytes of the sender name should be 0, then 1 (bytes 65 and 66). This does disallow narrator names longer than 30 characters. When relaying a message from one player to another, server authors should be careful to set byte 66 to 0 unless it is the last character of the player name. The recipient name is either 32 characters or null-terminated in the normal manner.
 
+---
+
 ### CHANGEROOM
+Sent by the client only, to change rooms. 
+
+If the server changes the room a client is in, it should send an updated room, character, and connection message(s) to explain the new location. If not, for example because the client is not ready to start or specified an inappropriate choice, and error should be sent.
+
 | Meaning                              | Byte  | Description                  |
 |--------------------------------------|-------|------------------------------|
 | Type                                 | 0     | 2                            |
 | Room Number                          |  1-2  |                              |
 
+> The server will send an error if an inappropriate choice is made.
+
+#### Sequence for room entry
+The server must accomplish a number of tasks when a player enters a room. 
+
+1. The player should receive a ROOM, an updated CHARACTER for the player who just entered the room, 0-n CHARACTER messages describing other players or monsters in the room, and 0-n CONNECTION messages advertising connections from the current room. 
+2. It should also send a CHARACTER message to every other player in the room announcing the new entry into the room. 
+3. The server should send the ROOM message to the player first, followed by the new CHARACTER message showing the updated room, and then CONNECTION and CHARACTER in any order.
+
+---
+
+### FIGHT
+Initiate a fight against monsters. 
+
+This will start a fight in the current room against the monsters which are presently in the room. Players with the join battle flag set, who are in the same room, will automatically join in the fight. The server will allocate damage and rewards after the battle, and inform clients appropriately. Clients should expect a slew of messages after starting a fight, especially in a crowded room. This message is sent by the client. If a fight should ensue in the room the player is in, the server should notify the client, but not by use of this message. Instead, the players not initiating the fight should receive an updated CHARACTER message for each entity in the room. If the server wishes to send additional narrative text, this can be sent as a MESSAGE. 
+
+> Note that this is not the only way a fight against monsters can be initiated. The server can initiate a fight at any time.
+
+| Meaning                              | Byte  | Description                  |
+|--------------------------------------|-------|------------------------------|
+| Type                                 | 0     | 3                            |
+
+---
+
+### PVPFIGHT
+Initiate a fight against another player. 
+
+The server will determine the results of the fight, and allocate damage and rewards appropriately. The server may include players with join battle in the fight, on either side. Monsters may or may not be involved in the fight as well. This message is sent by the client. If the server does not support PVP, it should send error 8 to the client.
+
+| Meaning                              | Byte  | Description                  |
+|--------------------------------------|-------|------------------------------|
+| Type                                 | 0     | 4                            |
+| Player Name                          |  1-32 | 32 bytes total               |
+
+---
+
+### LOOT
+
+Loot gold from a dead player or monster. 
+
+The server may automatically gift gold from dead monsters to the players who have killed them, or wait for a LOOT message. The server is responsible for communicating the results of the LOOT to the player, by sending an updated CHARACTER message. This message is sent by the client.
+
+| Meaning                              | Byte  | Description                  |
+|--------------------------------------|-------|------------------------------|
+| Type                                 | 0     | 5                            |
+| Player Name                          |  1-32 | 32 bytes total               |
+
+---
+
+### START
+Start playing the game.
+
+A client will send a CHARACTER message to the server to explain character stats, which the server may either accept or deny (by use of an ERROR message). 
+
+If the stats are accepted, the server will not enter the player into the game world until it has received START. This is sent by the client. 
+
+Generally, the server will reply with a ROOM, a CHARACTER message showing the updated room, and a CHARACTER message for each player in the initial room of the game.
+
+| Meaning                              | Byte  | Description                  |
+|--------------------------------------|-------|------------------------------|
+| Type                                 | 0     | 6                            |
+
+---
+
+### ERROR
 
