@@ -2,7 +2,7 @@ All protocol message begin with an 8-bit type, followed by 0 or more bytes of fu
 
 ## Types
 
-| Type                  |  [MESSAGE](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#message)  |  [CHANGEROOM](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#changeroom)  |  [FIGHT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#fight)  |  [PVPFIGHT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#pvpfight)  |  [LOOT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#loot)  |  [START](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#start)  |  [ERROR](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#error)  |
+| Type                  |  [MESSAGE](https://github.com/The24Kings/LurkProtocol/wiki/Messages/#message)  |  [CHANGEROOM](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#changeroom)  |  [FIGHT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#fight)  |  [PVPFIGHT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#pvpfight)  |  [LOOT](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#loot)  |  [START](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#start)  |  [ERROR](https://github.com/The24Kings/LurkProtocol/wiki/Types-of-Messages/#error)  |
 |:----------------------|:---------:|:------------:|:-------:|:----------:|:------:|:-------:|:-------:|
 | Total Length (Bytes)  |    68+    |       3      |    1    |     33     |   33   |    1    |    5+   |
 
