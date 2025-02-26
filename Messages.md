@@ -1,4 +1,4 @@
-## Message Format
+## Format
 All protocol message begin with an 8-bit type, followed by 0 or more bytes of further information. 
 
 > The amount of bytes to be read can be determined by the type, and in some cases a message length field further into the message. Messages are listed below by type. 
