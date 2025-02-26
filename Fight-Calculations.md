@@ -11,7 +11,7 @@ Here is an example of how the logic of fights should work on your server.
 | Attack      | 60                        | 20                           |
 | Defense     | 30                        | 30                           |
 | Regen       | 10                        | 100                          |
-| Flags       | 0xD8                      | 0xF8                         |
+| [Flags](https://github.com/The24Kings/LurkProtocol/wiki/Messages)       | 0xD8                      | 0xF8                         |
 | Location    | Broom Closet              | Broom Closet                 |
 | Health      | 100                       | 100                          |
 
