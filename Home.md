@@ -40,7 +40,7 @@ Game has 40 initial points, 500 stat limit, description:
          |/_/         \===/
                         =
 
-You find yourself standing in front of a towering log entrance somewhere in the Kokiri Forest, a sign close by reads "Lost Woods". 
-You can hear the faint tune of an ocarina playing from the hollow entrance. Dark shadows engulf the inside of the log preventing you from 
-seeing any farther inside.
+You find yourself standing in front of a towering log entrance somewhere in the Kokiri Forest, a sign close 
+by reads "Lost Woods". You can hear the faint tune of an ocarina playing from the hollow entrance. Dark shadows 
+engulf the inside of the log preventing you from seeing any farther inside.
 ```
