@@ -189,11 +189,14 @@ The client will use this message to set the name, description, attack, defense, 
 | Description         | 48+   |                                  |
 
 #### Flags
-| Bit  |   0   |      1      |    2    |    3    |   4   |      5     |      6     |      7     |
-|------|:-----:|:-----------:|:-------:|:-------:|:-----:|:----------:|:----------:|:----------:|
-| Name | Alive | Join Battle | Monster | Started | Ready | <Reserved> | <Reserved> | <Reserved> |
+| Bit     |        0       |         1        |          2         |            3            |          4          |      5     |      6     |      7    |
+|---------|:--------------:|:----------------:|:------------------:|:-----------------------:|:-------------------:|:----------:|:----------:|:----------:|
+| Name    |      Alive     |    Join Battle   |       Monster      |         Started         |        Ready        | <Reserved> | <Reserved> | <Reserved> |
+| Meaning | 1-Alive 0-Dead | 1-Join 0-No Join | 1-Monster 0-Player | 1-Started 0-Not Started | 1-Ready 0-Not Ready |            |            |            |
 
 > Starting from the highest bit, Alive, Join Battle, Monster, Started, Ready. The lowest three are reserved for future use.
+
+When a client uses CHARACTER to describe a new player, the server may (should) ignore the client's initial specification for health, gold, and room. The monster flag is used when describing monsters found in the game rather than other human players.
 
 ---
 
