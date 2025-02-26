@@ -6,14 +6,14 @@ Here is an example of how the logic of fights should work on your server.
 |             | Player 1                  | Player 2                     |
 |-------------|---------------------------|------------------------------|
 | Name        | Trudy                     | Glog                         |
-| Description | Black Hat Security Expert | A slimy and toothy character |
-| Gold        | 10                        | 50                           |
+| [Flags](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#flags)       | 0xD8                      | 0xF8                         |
 | Attack      | 60                        | 20                           |
 | Defense     | 30                        | 30                           |
 | Regen       | 10                        | 100                          |
-| [Flags](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#flags)       | 0xD8                      | 0xF8                         |
-| Location    | Broom Closet              | Broom Closet                 |
 | Health      | 100                       | 100                          |
+| Gold        | 10                        | 50                           |
+| Location    | Broom Closet              | Broom Closet                 |
+| Description | Black Hat Security Expert | A slimy and toothy character |
 
 ## Calculation
 Trudy may or may not be able to defeat this monster, depending on the way the server calculates fight results. 
