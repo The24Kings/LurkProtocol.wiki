@@ -1,5 +1,3 @@
-# Welcome to the Lurk Protocol wiki!
-
 ## What is the Lurk Protocol?
 The Lurk protocol is intended to support text-based MMORPG-style games, also known as MUDs (Multi-User Dimension). It consists of 14 types of message, some of which are primarily sent by servers and some by clients. 
 
