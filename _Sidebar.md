@@ -12,6 +12,7 @@
     - [Accept](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Accept)
     - [Room](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Room)
     - [Character](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Character)
+      - [Flags](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Flags)
     - [Game](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Game)
     - [Leave](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Leave)
     - [Connection](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Connection)
