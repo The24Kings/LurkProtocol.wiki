@@ -17,5 +17,6 @@
     - [Leave](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Leave)
     - [Connection](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Connection)
     - [Version](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Version)
+      - [Extensions](https://github.com/The24Kings/LurkProtocol/wiki/Messages:-Types#Extensions)
 - [Fights](https://github.com/The24Kings/LurkProtocol/wiki/Fight-Calculations)
 - [Notes](https://github.com/The24Kings/LurkProtocol/wiki/Notes)
